@@ -1,36 +1,62 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>U 价照一照 · USDT 比价和防骗</title><meta name="description" content="买卖 USDT 之前，先看市价、比一比、查一查。只给资料，不收钱，不经手 USDT。"><meta name="robots" content="noindex"><meta name="theme-color" content="#10201c">
-<link rel="stylesheet" href="./app.css?v=1"></head><body>
-<header class="top"><div class="in"><b>U 价照一照</b><nav aria-label="跳去"><a href="#bi">比价</a><a href="#cha">防骗</a><a href="#jiu">被骗了</a></nav></div></header>
-<main>
-<section class="board" aria-label="现在的市价"><div class="in">
-<div class="now"><h1>1 USDT 现在大约</h1><p class="big"><span>RM</span><b id="px">—</b></p><p id="when" role="status">正在拿最新价钱…</p>
-<dl><div><dt>1 美元</dt><dd id="fx">—</dd></div><div><dt>USDT 比美元</dt><dd id="gap">—</dd></div></dl></div>
-<figure><figcaption>最近 30 天<span id="rng"></span></figcaption><div id="ch"></div></figure></div></section>
-<div class="two">
-<section id="bi" class="card"><h2>人家给的价钱，合理吗？</h2>
-<div class="seg" role="group" aria-label="我要买还是卖"><button type="button" data-s="buy" aria-pressed="true">我要买 USDT</button><button type="button" data-s="sell" aria-pressed="false">我要卖 USDT</button></div>
+<title>U 价照一照 · USDT 比价和防骗</title><meta name="description" content="买卖 USDT 之前，先照一照：看市价、比价钱、查骗局。只给资料，不收钱，不经手 USDT。"><meta name="robots" content="noindex"><meta name="theme-color" content="#08110e">
+<link rel="icon" href="./img/icon-64.png"><link rel="apple-touch-icon" href="./img/icon-180.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-title" content="U 价照一照"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="U 价照一照 · 买卖 USDT 之前，先照一照"><meta property="og:description" content="看市价、比价钱、查骗局。只给资料，不收钱。"><meta property="og:image" content="https://075077.eth.limo/img/cover.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./app.css?v=2"></head><body>
+<header class="top"><div class="in"><a class="brand" href="#top"><img src="./img/usdt.png" alt="" width="30" height="30"><b>U 价照一照</b></a>
+<nav class="tn" aria-label="跳去"><a href="#shi">市价</a><a href="#bi">照一照</a><a href="#cha">查骗局</a><a href="#jiu">被骗了</a></nav>
+<button type="button" id="snd" class="ib" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button></div></header>
+<main id="top">
+<section class="hero" id="shi" aria-label="现在的市价"><div class="in">
+<div class="stage"><div class="halo" aria-hidden="true"></div><img class="ph" src="./img/usdt.png" alt="USDT（Tether）" width="150" height="150" fetchpriority="high"><canvas id="coin" tabindex="0" role="img" aria-label="USDT 金币，可以拨动，按一下会翻"></canvas><div class="floor" aria-hidden="true"></div></div>
+<div class="say"><h1>买卖 USDT 之前<span>先照一照</span></h1><p class="lead">看市价、比价钱、查骗局。三步，一分钟。</p>
+<ol class="steps"><li><a href="#shi"><i>1</i>看市价</a></li><li><a href="#bi"><i>2</i>照一照</a></li><li><a href="#cha"><i>3</i>查骗局</a></li></ol></div>
+<div class="now"><p class="lab"><img src="./img/usdt.png" alt="" width="22" height="22">1 USDT 现在大约</p><p class="big"><span>RM</span><b id="px">—</b></p><p id="when" role="status">正在拿最新价钱…</p>
+<dl><div><dt>1 美元</dt><dd id="fx">—</dd></div><div><dt>USDT 比美元</dt><dd id="gap">—</dd></div></dl>
+<a class="go" href="#bi">人家开价多少？照一照<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<figure class="chart"><figcaption><b>最近 30 天</b><span id="rng"></span></figcaption><div id="ch"></div></figure>
+<div class="coins"><h2>稳定币现在的马币价</h2><ul id="st"></ul></div>
+</div></section>
+
+<section id="bi" class="card rv"><p class="stp">第 2 步</p><h2>人家给的价钱，合理吗？</h2>
+<div class="bi2"><div class="dialw"><div id="dial" aria-hidden="true"></div><p id="dv" class="dv" role="status">填一个价钱，指针就会动</p></div>
+<div class="form"><div class="seg" role="group" aria-label="我要买还是卖"><button type="button" data-s="buy" aria-pressed="true">我要买 USDT</button><button type="button" data-s="sell" aria-pressed="false">我要卖 USDT</button></div>
 <label class="f"><span>多少 USDT</span><input id="amt" inputmode="decimal" autocomplete="off" value="1000" maxlength="12"></label>
 <p class="base" id="base"></p>
 <h3>人家开的价钱<small>1 个 USDT 多少马币</small></h3><ul id="q"></ul>
-<button type="button" class="add" id="add">再加一家来比</button>
+<button type="button" class="add" id="add">再加一家来比</button></div></div>
 <p class="note">颜色是我们定的提醒线，不是官方标准：比市价差过 2% 算贵，好过 1% 就要小心。手续费要另外问清楚。</p></section>
-<section id="cha" class="card"><h2>有没有遇到这些？</h2><p class="sub">有就按一下，按中一个都要停。</p><ul id="ck"></ul><div id="ckr" class="res" role="status"></div></section>
-</div>
-<section class="card"><h2>转钱之前，去官方查</h2><ul class="lk">
+
+<section id="cha" class="card rv"><p class="stp">第 3 步</p><h2>有没有遇到这些？</h2><p class="sub">有就按一下。按中一个，都要停。</p>
+<div class="meter" aria-hidden="true"><div id="mt"></div><span id="mn">0 / 8</span></div>
+<ul id="ck"></ul><div id="ckr" class="res" role="status"></div></section>
+
+<section id="end" class="card rv end" aria-live="polite"><p class="stp">照出来的结果</p><div id="endb"></div></section>
+
+<section class="card rv"><h2>转 USDT 之前，对好这条链</h2><p class="sub">同一个 USDT 走不同的链。对方给的地址是哪条链，你就要选哪条。选错，币可能拿不回来。</p>
+<ul class="nets"><li><img src="./img/trx.png" alt="Tron" width="44" height="44"><b>TRC20<small>Tron</small></b><span>地址是 T 开头</span></li>
+<li><img src="./img/eth.png" alt="Ethereum" width="44" height="44"><b>ERC20<small>Ethereum</small></b><span>地址是 0x 开头</span></li>
+<li><img src="./img/bnb.png" alt="BNB Chain" width="44" height="44"><b>BEP20<small>BNB Chain</small></b><span>地址也是 0x 开头，最容易跟 ERC20 搞错</span></li>
+<li><img src="./img/sol.png" alt="Solana" width="44" height="44"><b>Solana<small>SPL</small></b><span>地址是一长串字母和数字，没有固定开头</span></li></ul>
+<p class="note">不确定就先转一点点试，收到才转剩下的。</p></section>
+
+<section class="card rv"><h2>转钱之前，去官方查</h2><ul class="lk">
 <li><a href="https://semakmule.rmp.gov.my/" target="_blank" rel="noopener noreferrer"><b>查户口、电话、公司名</b><span>警方 Semak Mule，看有没有人报过案</span></a></li>
 <li><a href="https://www.sc.com.my/investor-alert-list" target="_blank" rel="noopener noreferrer"><b>查黑名单</b><span>证券监督委员会（SC）警示名单。名单不是全部，查不到不等于安全</span></a></li>
 <li><a href="https://www.sc.com.my/regulation/guidelines/recognizedmarkets/list-of-registered-digital-asset-exchanges" target="_blank" rel="noopener noreferrer"><b>查交易所有没有注册</b><span>SC 注册名单</span></a></li></ul>
 <h3>SC 名单上的 5 家交易所<small>名单日期 2026 年 7 月 20 日</small></h3>
 <ul class="ex"><li><a href="https://hata.io/" target="_blank" rel="noopener noreferrer">HATA</a></li><li><a href="https://www.luno.com/en/my" target="_blank" rel="noopener noreferrer">Luno</a></li><li><a href="https://mxglobal.com.my/" target="_blank" rel="noopener noreferrer">MX Global</a></li><li><a href="https://sinegy.com/" target="_blank" rel="noopener noreferrer">SINEGY</a></li><li><a href="https://kdx.com.my/" target="_blank" rel="noopener noreferrer">Kinetic DAX</a></li></ul>
 <p class="note">不是每一家都可以直接用马币买 USDT，先问清楚。这里只是照官方名单列出来，不是推荐。</p></section>
-<section id="jiu" class="card sos"><h2>已经转了钱？现在马上做</h2><ol>
+
+<section id="jiu" class="card sos rv"><h2>已经转了钱？现在马上做</h2><ol>
 <li><b>打给银行或 997</b><span>997 每天早上 8 点到晚上 8 点。晚上就打银行的 24 小时热线，叫银行拦下那笔钱。</span></li>
 <li><b>24 小时内去警察局报案</b><span>带转账单、对方户口号码、电话、聊天记录。</span></li>
 <li><b>不要再转钱</b><span>说付「税」或「解冻费」就能拿回来的，是第二次骗你。</span></li></ol><a class="call" href="tel:997">打 997</a>
 <p class="note">资料来自 <a href="https://nfcc.jpm.gov.my/index.php/ms/nsrc" target="_blank" rel="noopener noreferrer">国家反诈中心（NSRC）</a>。</p></section>
 </main>
 <footer><p>这个网站只给资料：不在这里买卖 USDT，不收钱，不会私讯你，也不会叫你转账。有人说是这个网站来收钱的，是假的。</p><p>不是投资建议，价钱会变，以你实际交易的平台为准。你填的东西只留在自己手机，不会传出去。</p>
-<p>USDT 价钱：<a href="https://www.coingecko.com/en/coins/tether/myr" target="_blank" rel="noopener noreferrer">CoinGecko</a>　美元汇率：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>（一天更新一次）</p></footer>
-<script src="./app.js?v=1"></script></body></html>
+<p>价钱和 logo：<a href="https://www.coingecko.com/en/coins/tether/myr" target="_blank" rel="noopener noreferrer">CoinGecko</a>　美元汇率：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>（一天更新一次）。各个 logo 属于它们自己的项目，这里只用来认币，没有合作关系。</p></footer>
+<nav class="tabs" aria-label="跳去"><a href="#shi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>市价</a><a href="#bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-6"/></svg>照一照</a><a href="#cha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>查骗局</a><a href="#jiu" class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg>被骗了</a></nav>
+<div id="flash" aria-hidden="true"></div>
+<script src="./coin.js?v=2"></script><script src="./app.js?v=2"></script></body></html>
