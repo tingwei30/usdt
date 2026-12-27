@@ -3,7 +3,7 @@
 <title>U 价照一照 · USDT 比价和防骗</title><meta name="description" content="买卖 USDT 之前，先照一照：看市价、比价钱、查骗局。只给资料，不收钱，不经手 USDT。"><meta name="robots" content="noindex"><meta name="theme-color" content="#08110e">
 <link rel="icon" href="./img/icon-64.png"><link rel="apple-touch-icon" href="./img/icon-180.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-title" content="U 价照一照"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="U 价照一照 · 买卖 USDT 之前，先照一照"><meta property="og:description" content="看市价、比价钱、查骗局。只给资料，不收钱。"><meta property="og:image" content="https://075077.eth.limo/img/cover.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./app.css?v=2"></head><body>
+<link rel="stylesheet" href="./app.css?v=3"></head><body>
 <header class="top"><div class="in"><a class="brand" href="#top"><img src="./img/usdt.png" alt="" width="30" height="30"><b>U 价照一照</b></a>
 <nav class="tn" aria-label="跳去"><a href="#shi">市价</a><a href="#bi">照一照</a><a href="#cha">查骗局</a><a href="#jiu">被骗了</a></nav>
 <button type="button" id="snd" class="ib" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button></div></header>
@@ -14,10 +14,17 @@
 <ol class="steps"><li><a href="#shi"><i>1</i>看市价</a></li><li><a href="#bi"><i>2</i>照一照</a></li><li><a href="#cha"><i>3</i>查骗局</a></li></ol></div>
 <div class="now"><p class="lab"><img src="./img/usdt.png" alt="" width="22" height="22">1 USDT 现在大约</p><p class="big"><span>RM</span><b id="px">—</b></p><p id="when" role="status">正在拿最新价钱…</p>
 <dl><div><dt>1 美元</dt><dd id="fx">—</dd></div><div><dt>USDT 比美元</dt><dd id="gap">—</dd></div></dl>
-<a class="go" href="#bi">人家开价多少？照一照<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<a class="go" href="#bi">人家开价多少？照一照<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="mine" id="mine" href="#jia" hidden></a></div>
 <figure class="chart"><figcaption><b>最近 30 天</b><span id="rng"></span></figcaption><div id="ch"></div></figure>
 <div class="coins"><h2>稳定币现在的马币价</h2><ul id="st"></ul></div>
 </div></section>
+
+<section id="jia" class="card rv jia" hidden><div class="jh"><p class="stp">站主自己的报价</p><p id="jd" class="jd"></p></div><h2>站主今天的 USDT 价钱</h2>
+<div class="jg"><div class="jc"><h3>银行转账</h3><dl><div><dt>你买 USDT<small>马币换 U</small></dt><dd id="jbb">—</dd></div><div><dt>你卖 USDT<small>U 换马币</small></dt><dd id="jbs">—</dd></div></dl></div>
+<div class="jc"><h3>现金</h3><dl><div><dt>你买 USDT<small>马币换 U</small></dt><dd id="jcb">—</dd></div><div><dt>你卖 USDT<small>U 换马币</small></dt><dd id="jcs">—</dd></div></dl></div></div>
+<p id="jm" class="jm"></p><ul id="jn" class="jn"></ul>
+<p class="jw">价钱随时会变，也要先查有没有货。成交前先问最新价。</p><a id="jl" class="go" hidden rel="noopener" target="_blank">找站主问最新价</a>
+<p class="note">这是站主自己开的价，不是市场价，也不是官方汇率。这个网站不在这里收钱、不在这里转币。</p></section>
 
 <section id="bi" class="card rv"><p class="stp">第 2 步</p><h2>人家给的价钱，合理吗？</h2>
 <div class="bi2"><div class="dialw"><div id="dial" aria-hidden="true"></div><p id="dv" class="dv" role="status">填一个价钱，指针就会动</p></div>
@@ -59,4 +66,4 @@
 <p>价钱和 logo：<a href="https://www.coingecko.com/en/coins/tether/myr" target="_blank" rel="noopener noreferrer">CoinGecko</a>　美元汇率：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>（一天更新一次）。各个 logo 属于它们自己的项目，这里只用来认币，没有合作关系。</p></footer>
 <nav class="tabs" aria-label="跳去"><a href="#shi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>市价</a><a href="#bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-6"/></svg>照一照</a><a href="#cha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>查骗局</a><a href="#jiu" class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg>被骗了</a></nav>
 <div id="flash" aria-hidden="true"></div>
-<script src="./coin.js?v=2"></script><script src="./app.js?v=2"></script></body></html>
+<script src="./coin.js?v=2"></script><script src="./app.js?v=3"></script></body></html>

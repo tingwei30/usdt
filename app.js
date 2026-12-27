@@ -8,7 +8,7 @@ const wait={};async function pull(k,u,every,use){const t=Date.now(),w=wait[k]||{
 const fresh=()=>C.p&&Date.now()-C.pT<36e5;                                   // 超过一小时的旧价不拿来判断
 async function load(){await Promise.all([pull('p',CG+'simple/price?ids=tether,usd-coin,dai,first-digital-usd&vs_currencies=myr&include_last_updated_at=true&precision=4',6e4,j=>{const x=j.tether;if(!(x.myr>1&&x.myr<20))throw 0;C.p=x.myr;C.pa=x.last_updated_at*1000;C.s={};for(const k in j)if(j[k]&&j[k].myr>1&&j[k].myr<20)C.s[k]=j[k].myr}),
   pull('f','https://open.er-api.com/v6/latest/USD',36e5*3,j=>{const x=j.rates.MYR;if(!(x>1&&x<20))throw 0;C.f=x}),
-  pull('h',CG+'coins/tether/market_chart?vs_currency=myr&days=30',36e5,j=>{const h=j.prices.filter((x,i,a)=>i%4===0||i===a.length-1);if(h.length<20)throw 0;C.h=h})]);draw()}
+  pull('h',CG+'coins/tether/market_chart?vs_currency=myr&days=30',36e5,j=>{const h=j.prices.filter((x,i,a)=>i%4===0||i===a.length-1);if(h.length<20)throw 0;C.h=h})]);draw();mine()}
 let shown=0,roll=0;function price(){const e=$('#px');if(!C.p){e.textContent='—';return}if(Math.abs(C.p-shown)<5e-5){e.textContent=C.p.toFixed(3);return}const a=shown||C.p*.94,b=C.p,first=!shown,t0=performance.now(),D=CALM?0:first?900:450;shown=b;cancelAnimationFrame(roll);if(!first)dispatchEvent(new CustomEvent('coinkick'));
   const f=t=>{const k=D?Math.min(1,(t-t0)/D):1,q=1-Math.pow(1-k,3);e.textContent=(a+(b-a)*q).toFixed(3);if(k<1)roll=requestAnimationFrame(f);else if(!first)sfx('tick')};f(t0)}
 const ST=[['tether','USDT','usdt'],['usd-coin','USDC','usdc'],['dai','DAI','dai'],['first-digital-usd','FDUSD','fdusd']];
@@ -54,5 +54,15 @@ document.querySelectorAll('.go,.steps a,.tabs a,.tn a,.ex a,.lk a').forEach(a=>a
 // 走到哪里，下面的键就亮哪里；每一块走到才浮上来
 const secs=['shi','bi','cha','jiu'].map(i=>$('#'+i)),spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});document.querySelectorAll('.tabs a,.tn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[k].id))};addEventListener('scroll',spy,{passive:true});spy();
 if('IntersectionObserver' in window&&!CALM){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+// 站主自己的报价：放在公开网址上的一个小档案，每天换这个档案就好，不用重新上传整个网站
+const RU='https://tingwei30.github.io/usdt/rate.json';let R=null;
+function mine(){if(!R)return;const f=n=>n.toFixed(3),t=new Date(),td=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),d=R.date.split('-'),old=R.date!==td;
+  $('#jia').hidden=false;$('#jbb').textContent=f(R.bank.buy);$('#jbs').textContent=f(R.bank.sell);$('#jcb').textContent=f(R.cash.buy);$('#jcs').textContent=f(R.cash.sell);
+  const jd=$('#jd');jd.textContent=(+d[1])+' 月 '+(+d[2])+' 日的价'+(old?'，不是今天的':'');jd.classList.toggle('old',old);
+  const m=$('#mine');m.hidden=false;m.textContent='站主'+(old?(+d[1])+' 月 '+(+d[2])+' 日':'今天')+'：买 '+f(R.bank.buy)+' · 卖 '+f(R.bank.sell);
+  $('#jm').textContent=fresh()?'跟现在市价 '+C.p.toFixed(3)+' 比：买贵 '+((R.bank.buy/C.p-1)*100).toFixed(2)+'%，卖少 '+((1-R.bank.sell/C.p)*100).toFixed(2)+'%（银行转账）':'';
+  const u=$('#jn');u.textContent='';u.append(...(R.notes||[]).map(x=>el('li',{},x)));const l=$('#jl');if(/^https:\/\/(t\.me|wa\.me)\//.test(R.link||'')){l.href=R.link;l.hidden=false}}
+async function rate(){for(const u of [RU+'?t='+Math.floor(Date.now()/3e5),'./rate.json']){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json(),ok=x=>x&&x.buy>1&&x.buy<20&&x.sell>1&&x.sell<20;if(/^\d{4}-\d\d-\d\d$/.test(j.date)&&ok(j.bank)&&ok(j.cash)){R=j;mine();return}}catch(e){}}}
+rate();setInterval(()=>{if(!document.hidden)rate()},3e5);
 $('#mt').append(...K.map(()=>el('i')));dial0();rows();ck();end();draw();load();setInterval(()=>{if(!document.hidden)load()},15e3);addEventListener('resize',chart);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
