@@ -52,17 +52,17 @@ addEventListener('coinflip',()=>{wake();sfx('coin');buzz(12)});
 const sb=$('#snd'),sndUI=()=>sb.setAttribute('aria-pressed',!C.mute);sb.onclick=()=>{C.mute=!C.mute;save();sndUI();if(!C.mute){wake();sfx('ok')}};sndUI();
 document.querySelectorAll('.go,.steps a,.tabs a,.tn a,.ex a,.lk a').forEach(a=>a.addEventListener('click',()=>sfx('tap')));
 // 走到哪里，下面的键就亮哪里；每一块走到才浮上来
-const secs=['shi','bi','cha','jiu'].map(i=>$('#'+i)),spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});document.querySelectorAll('.tabs a,.tn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[k].id))};addEventListener('scroll',spy,{passive:true});spy();
+const secs=['jia','shi','bi','cha','jiu'].map(i=>$('#'+i)),spy=()=>{const y=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});document.querySelectorAll('.tabs a,.tn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[k].id))};addEventListener('scroll',spy,{passive:true});spy();
 if('IntersectionObserver' in window&&!CALM){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 // 站主自己的报价：放在公开网址上的一个小档案，每天换这个档案就好，不用重新上传整个网站
 const RU='https://tingwei30.github.io/usdt/rate.json';let R=null;
 function mine(){if(!R)return;const f=n=>n.toFixed(3),t=new Date(),td=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),d=R.date.split('-'),old=R.date!==td;
-  $('#jia').hidden=false;$('#jbb').textContent=f(R.bank.buy);$('#jbs').textContent=f(R.bank.sell);$('#jcb').textContent=f(R.cash.buy);$('#jcs').textContent=f(R.cash.sell);
-  const jd=$('#jd');jd.textContent=(+d[1])+' 月 '+(+d[2])+' 日的价'+(old?'，不是今天的':'');jd.classList.toggle('old',old);
+  $('#jbb').textContent=f(R.bank.buy);$('#jbs').textContent=f(R.bank.sell);$('#jcb').textContent=f(R.cash.buy);$('#jcs').textContent=f(R.cash.sell);
+  const jd=$('#jd');jd.textContent=(+d[1])+' 月 '+(+d[2])+' 日的价'+(old?'，不是今天的，先问最新价':'');jd.classList.toggle('old',old);
   const m=$('#mine');m.hidden=false;m.textContent='站主'+(old?(+d[1])+' 月 '+(+d[2])+' 日':'今天')+'：买 '+f(R.bank.buy)+' · 卖 '+f(R.bank.sell);
   $('#jm').textContent=fresh()?'跟现在市价 '+C.p.toFixed(3)+' 比：买贵 '+((R.bank.buy/C.p-1)*100).toFixed(2)+'%，卖少 '+((1-R.bank.sell/C.p)*100).toFixed(2)+'%（银行转账）':'';
-  const u=$('#jn');u.textContent='';u.append(...(R.notes||[]).map(x=>el('li',{},x)));const l=$('#jl');if(/^https:\/\/(t\.me|wa\.me)\//.test(R.link||'')){l.href=R.link;l.hidden=false}}
-async function rate(){for(const u of [RU+'?t='+Math.floor(Date.now()/3e5),'./rate.json']){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json(),ok=x=>x&&x.buy>1&&x.buy<20&&x.sell>1&&x.sell<20;if(/^\d{4}-\d\d-\d\d$/.test(j.date)&&ok(j.bank)&&ok(j.cash)){R=j;mine();return}}catch(e){}}}
+  const u=$('#jn');u.textContent='';u.append(...(R.notes||[]).map(x=>el('li',{},x)));if(/^https:\/\/(t\.me|wa\.me)\//.test(R.link||''))for(const l of [$('#jl'),$('#jl2')]){l.href=R.link;l.hidden=false;if(l.id==='jl2')$('.tabs').classList.add('w5')}}
+async function rate(){for(const u of [RU+'?t='+Math.floor(Date.now()/3e5),'./rate.json']){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json(),ok=x=>x&&x.buy>1&&x.buy<20&&x.sell>1&&x.sell<20;if(/^\d{4}-\d\d-\d\d$/.test(j.date)&&ok(j.bank)&&ok(j.cash)){R=j;mine();return}}catch(e){}}if(!R)$('#jd').textContent='暂时拿不到报价，请直接问站主'}
 rate();setInterval(()=>{if(!document.hidden)rate()},3e5);
 $('#mt').append(...K.map(()=>el('i')));dial0();rows();ck();end();draw();load();setInterval(()=>{if(!document.hidden)load()},15e3);addEventListener('resize',chart);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
